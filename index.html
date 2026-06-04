@@ -3,45 +3,31 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chúc mừng sinh nhật Bo!</title>
+    <title>root@birthday:~#</title>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            font-family: 'Quicksand', sans-serif;
-            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            font-family: 'Share Tech Mono', monospace;
+            background-color: #050505;
             min-height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
             overflow: hidden;
             text-align: center;
-            color: #333;
+            color: #00FF41;
             position: relative;
         }
-        .bg-cameras {
+        #matrix-bg {
             position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            pointer-events: none;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
             z-index: 0;
-        }
-        .cam-icon {
-            position: absolute;
-            opacity: 0.08;
-            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2));
-            animation: float-camera 12s infinite ease-in-out alternate;
-        }
-        .cam-1 { top: 10%; left: 10%; width: 80px; animation-delay: 0s; transform: rotate(-15deg); }
-        .cam-2 { top: 20%; right: 15%; width: 100px; animation-delay: -2s; transform: rotate(20deg); }
-        .cam-3 { bottom: 15%; left: 20%; width: 90px; animation-delay: -4s; transform: rotate(10deg); }
-        .cam-4 { bottom: 25%; right: 10%; width: 70px; animation-delay: -6s; transform: rotate(-25deg); }
-        .cam-5 { top: 40%; left: 5%; width: 60px; animation-delay: -3s; transform: rotate(5deg); }
-        .cam-6 { top: 50%; right: 5%; width: 85px; animation-delay: -5s; transform: rotate(-10deg); }
-        @keyframes float-camera {
-            0% { transform: translateY(0) rotate(0deg) scale(1); }
-            50% { transform: translateY(-30px) rotate(10deg) scale(1.05); }
-            100% { transform: translateY(15px) rotate(-10deg) scale(0.95); }
+            opacity: 0.6;
         }
         .screen {
             display: none;
@@ -56,173 +42,235 @@
         .screen.active {
             display: flex;
         }
+        .terminal-box {
+            background: rgba(0, 0, 0, 0.85);
+            border: 1px solid #00FF41;
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.3);
+            padding: 40px;
+            border-radius: 5px;
+            max-width: 800px;
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
         button {
             padding: 12px 30px;
             font-size: 18px;
-            font-family: 'Quicksand', sans-serif;
+            font-family: 'Share Tech Mono', monospace;
             font-weight: bold;
-            color: white;
-            background: linear-gradient(45deg, #ff758c, #ff7eb3);
-            border: none;
-            border-radius: 50px;
+            color: #00FF41;
+            background: transparent;
+            border: 1px solid #00FF41;
+            border-radius: 2px;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(255, 117, 140, 0.4);
-            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 0 5px rgba(0, 255, 65, 0.2);
+            transition: all 0.2s;
             margin-top: 30px;
+            text-transform: uppercase;
         }
-        button:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(255, 117, 140, 0.6); }
-        button:disabled { background: #ccc; cursor: not-allowed; box-shadow: none; transform: none; }
-        h1 { font-size: 2.5rem; line-height: 1.4; margin-bottom: 20px; }
-        .sticker { font-size: 4rem; animation: float 3s ease-in-out infinite; margin-bottom: 15px; }
-        #video-container {
-            width: 300px;
-            height: 300px;
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-            margin-bottom: 20px;
-            border: 5px solid #ff7eb3;
+        button:hover:not(:disabled) { 
+            background: #00FF41; 
+            color: #000;
+            box-shadow: 0 0 15px #00FF41;
         }
-        video { 
-            width: 100%; 
-            height: 100%; 
-            object-fit: cover; 
-            transform: scaleX(-1); 
+        button:disabled { 
+            border-color: #004411; 
+            color: #004411;
+            cursor: not-allowed; 
+            box-shadow: none; 
         }
-        canvas { display: none; }
+        h1 { font-size: 2.5rem; line-height: 1.4; margin-bottom: 20px; text-shadow: 0 0 5px #00FF41; }
+        .prompt::before { content: "root@sec:~# "; color: #fff; }
+        .blinking-cursor { animation: blink 1s step-end infinite; }
         .birthday-card {
             display: flex;
-            flex-direction: row;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 30px;
             width: 100%;
-            max-width: 800px;
-        }
-        @media (max-width: 600px) {
-            .birthday-card { flex-direction: column; }
+            margin-top: 10px;
         }
         .photo-frame {
             width: 250px;
             height: 250px;
-            background: white;
-            padding: 10px;
-            border-radius: 10px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-            transform: rotate(-3deg);
-            opacity: 0;
-            animation: slideInLeft 1s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: #000;
+            padding: 5px;
+            border: 2px solid #00FF41;
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.5);
+            z-index: 1;
+            margin-bottom: -40px;
+            position: relative;
         }
-        .photo-frame img { width: 100%; height: 100%; object-fit: cover; border-radius: 5px; }
+        .photo-frame video, .photo-frame img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            filter: grayscale(20%) contrast(120%);
+        }
+        .photo-frame video { transform: scaleX(-1); }
+        .photo-frame img { display: none; transform: scaleX(1); }
+        canvas#photo-canvas { display: none; }
         .cake-container {
             position: relative;
             width: 200px;
-            height: 250px;
-            opacity: 0;
-            animation: popUpRight 1.2s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.5s; 
+            height: 150px;
+            z-index: 2;
         }
-        .cake { position: absolute; bottom: 0; width: 100%; height: 120px; background: #f4c2c2; border-radius: 10px 10px 0 0; border: 4px solid #fff; box-shadow: inset 0 -10px 0 rgba(0,0,0,0.05); }
-        .cake-icing { position: absolute; top: -10px; width: 100%; height: 40px; background: #fff; border-radius: 20px; }
-        .candle { position: absolute; bottom: 120px; left: 50%; transform: translateX(-50%); width: 40px; height: 60px; display: flex; justify-content: center; align-items: flex-end; font-size: 40px; font-weight: bold; color: #ff4757; text-shadow: 2px 2px 0px #fff;}
+        .cake { 
+            position: absolute; 
+            bottom: 0; 
+            width: 100%; 
+            height: 80px; 
+            background: #000; 
+            border-radius: 5px 5px 0 0; 
+            border: 2px solid #00FF41;
+            border-bottom: none;
+            box-shadow: inset 0 10px 20px rgba(0, 255, 65, 0.1); 
+        }
+        .cake-icing { 
+            position: absolute; 
+            top: -5px; 
+            width: 100%; 
+            height: 20px; 
+            background: #00FF41; 
+            border-radius: 10px; 
+            box-shadow: 0 0 10px #00FF41;
+        }
+        .candle { 
+            position: absolute; 
+            bottom: 80px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            width: 40px; 
+            height: 50px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: flex-end; 
+            font-size: 35px; 
+            font-weight: bold; 
+            color: #00FF41; 
+            text-shadow: 0 0 5px #00FF41;
+        }
         .flame {
             position: absolute;
-            top: -35px;
-            width: 20px;
-            height: 35px;
-            background: #ff9d00;
+            top: -30px;
+            width: 16px;
+            height: 25px;
+            background: #00FF41;
             border-radius: 50% 50% 20% 20%;
-            box-shadow: 0 0 15px #ff9d00, 0 0 30px #ff9d00;
-            animation: flicker 0.5s infinite alternate;
+            box-shadow: 0 0 15px #00FF41, 0 0 30px #00FF41;
+            animation: flicker 0.1s infinite alternate;
         }
         .final-text {
-            font-family: 'Dancing Script', cursive;
-            font-size: 4rem;
-            color: #ff4757;
-            text-shadow: 3px 3px 0px #fff, 5px 5px 15px rgba(255, 71, 87, 0.5);
+            font-size: 3.5rem;
+            color: #00FF41;
+            text-shadow: 0 0 10px #00FF41, 0 0 20px #00FF41;
             opacity: 0;
-            transform: scale(0.5);
-            transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform: scale(0.9);
+            transition: all 0.5s ease-out;
             position: absolute;
             z-index: 10;
-            top: 15%;
+            top: 20%;
             width: 100%;
+            background: rgba(0,0,0,0.8);
+            padding: 20px;
+            border-top: 2px solid #00FF41;
+            border-bottom: 2px solid #00FF41;
         }
         .final-text.show { opacity: 1; transform: scale(1); }
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-100px) rotate(-15deg); } to { opacity: 1; transform: translateX(0) rotate(-3deg); } }
-        @keyframes popUpRight { from { opacity: 0; transform: translateY(150px) scale(0.5); } to { opacity: 1; transform: translateY(0) scale(1); } }
-        @keyframes flicker { 0% { transform: scale(1) rotate(-2deg); opacity: 0.9; } 100% { transform: scale(1.1) rotate(2deg); opacity: 1; } }
-        .fade-text { animation: fadeIn 1s ease-out; }
+        @keyframes flicker { 0% { transform: scale(1) rotate(-1deg); opacity: 0.8; } 100% { transform: scale(1.2) rotate(1deg); opacity: 1; } }
+        @keyframes blink { 50% { opacity: 0; } }
     </style>
 </head>
 <body>
+    <canvas id="matrix-bg"></canvas>
     <canvas id="fireworks-layer" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; display: none;"></canvas>
 
-    <div class="bg-cameras">
-        <svg class="cam-icon cam-1" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M4 6h3.2l1.6-2.4h6.4l1.6 2.4H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm8 11a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0-2a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
-        <svg class="cam-icon cam-2" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/></svg>
-        <svg class="cam-icon cam-3" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M20 5h-3.17L15 3H9L7.17 5H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 14H4V7h4.05l1.83-2h4.24l1.83 2H20v12zM12 8c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0 8c-1.65 0-3-1.35-3-3s1.35-3 3-3 3 1.35 3 3-1.35 3-3 3z"/></svg>
-        <svg class="cam-icon cam-4" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M4 6h3.2l1.6-2.4h6.4l1.6 2.4H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm8 11a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0-2a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
-        <svg class="cam-icon cam-5" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-3.31 0-6 2.69-6 6s2.69 6 6 6 6-2.69 6-6-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/></svg>
-        <svg class="cam-icon cam-6" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M20 5h-3.17L15 3H9L7.17 5H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 14H4V7h4.05l1.83-2h4.24l1.83 2H20v12zM12 8c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0 8c-1.65 0-3-1.35-3-3s1.35-3 3-3 3 1.35 3 3-1.35 3-3 3z"/></svg>
-    </div>
-
     <div id="screen1" class="screen active">
-        <div class="sticker">👋</div>
-        <h1 class="fade-text">Anh chào Bo nhé!</h1>
-        <button onclick="nextScreen('screen1', 'screen2')">Tiếp ➔</button>
+        <div class="terminal-box">
+            <h1 class="prompt">Chào Bạn nhé!<span class="blinking-cursor">_</span></h1>
+            <button onclick="nextScreen('screen1', 'screen2')">[ SYSTEM.INIT() ]</button>
+        </div>
     </div>
 
     <div id="screen2" class="screen">
-        <div class="sticker">🎁</div>
-        <h1 class="fade-text">Nhân dịp sinh nhật, anh có 1 món quà nho nhỏ tặng em...</h1>
-        <button onclick="nextScreen('screen2', 'screen3'); startCamera();">Tiếp ➔</button>
+        <div class="terminal-box">
+            <h1 class="prompt">Nhân dịp sinh nhật, Tôi có 1 Payload tặng bạn...<span class="blinking-cursor">_</span></h1>
+            <button onclick="nextScreen('screen2', 'screen3'); startCamera();">[ DECRYPT_GIFT() ]</button>
+        </div>
     </div>
 
     <div id="screen3" class="screen">
-        <div class="sticker">📸</div>
-        <h1 class="fade-text">Chụp cho anh tấm hình nhé!</h1>
-        <div id="video-container">
-            <video id="video" autoplay playsinline></video> 
-        </div>
-        <button onclick="takePhoto()">Chụp! 🌟</button>
-        <canvas id="canvas"></canvas>
-    </div>
-
-    <div id="screen4" class="screen">
-        <div class="birthday-card">
-            <div class="photo-frame">
-                <img id="photo-result" src="" alt="Bo">
-            </div>
+        <div class="terminal-box" style="padding: 20px;">
+            <h2 id="action-title" style="margin-bottom: 20px;">> Yêu cầu bạn xác thực khuôn mặt trước khi thổi nến</h2>
             
-            <div class="cake-container">
-                <div class="candle">
-                    <div class="flame" id="flame"></div>
-                    18
+            <div class="birthday-card">
+                <div class="photo-frame">
+                    <video id="video" autoplay playsinline></video>
+                    <img id="photo-result" src="" alt="User Identity">
+                    <canvas id="photo-canvas"></canvas>
                 </div>
-                <div class="cake">
-                    <div class="cake-icing"></div>
+                
+                <div class="cake-container">
+                    <div class="candle">
+                        <div class="flame" id="flame"></div>
+                        22
+                    </div>
+                    <div class="cake">
+                        <div class="cake-icing"></div>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <h2 style="margin-top: 40px;" id="blow-text">Thổi nến cùng anh nha! (3)</h2>
-        <button id="blow-btn" onclick="blowCandles()" disabled>Thổi 🌬️</button>
+            <button id="action-btn" onclick="executeCapture()">[ CHỤP ẢNH XÁC THỰC ]</button>
+        </div>
     </div>
 
     <div id="screen5" class="final-text">
-        Chúc mừng sinh nhật Bo! 🎉
+        SYSTEM HACKED: HAPPY BIRTHDAY! 🎉
     </div>
 
     <script>
+        const mCanvas = document.getElementById('matrix-bg');
+        const mCtx = mCanvas.getContext('2d');
+        mCanvas.width = window.innerWidth;
+        mCanvas.height = window.innerHeight;
+        const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%^&*'.split('');
+        const fontSize = 16;
+        const columns = mCanvas.width / fontSize;
+        const drops = [];
+        for(let x = 0; x < columns; x++) drops[x] = 1;
+        
+        function drawMatrix() {
+            mCtx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            mCtx.fillRect(0, 0, mCanvas.width, mCanvas.height);
+            mCtx.fillStyle = '#0F0';
+            mCtx.font = fontSize + 'px monospace';
+            for(let i = 0; i < drops.length; i++) {
+                const text = letters[Math.floor(Math.random() * letters.length)];
+                mCtx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if(drops[i] * fontSize > mCanvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(drawMatrix, 33);
+
+        window.addEventListener('resize', () => {
+            mCanvas.width = window.innerWidth;
+            mCanvas.height = window.innerHeight;
+        });
+
         function nextScreen(hideId, showId) {
             document.getElementById(hideId).classList.remove('active');
             document.getElementById(showId).classList.add('active');
         }
 
         const video = document.getElementById('video');
-        const canvas = document.getElementById('canvas');
+        const canvas = document.getElementById('photo-canvas');
+        const imgResult = document.getElementById('photo-result');
+        const actionBtn = document.getElementById('action-btn');
+        const actionTitle = document.getElementById('action-title');
         
         async function startCamera() {
             try {
@@ -231,62 +279,98 @@
                 });
                 video.srcObject = stream;
             } catch (err) {
-                alert("Vui lòng cấp quyền Camera để chụp ảnh nhé!");
+                alert("ERR: CAMERA_PERMISSION_DENIED. Vui lòng cấp quyền Camera!");
             }
         }
 
-        function takePhoto() {
+        function executeCapture() {
             const context = canvas.getContext('2d');
             canvas.width = video.videoWidth;
             canvas.height = video.videoHeight;
             
             context.translate(canvas.width, 0);
             context.scale(-1, 1);
-            
             context.drawImage(video, 0, 0, canvas.width, canvas.height);
             
             const dataUrl = canvas.toDataURL('image/png');
-            document.getElementById('photo-result').src = dataUrl;
+            imgResult.src = dataUrl;
+            
+            video.style.display = 'none';
+            imgResult.style.display = 'block';
 
             const stream = video.srcObject;
-            const tracks = stream.getTracks();
-            tracks.forEach(track => track.stop());
+            if(stream) {
+                const tracks = stream.getTracks();
+                tracks.forEach(track => track.stop());
+            }
 
-            nextScreen('screen3', 'screen4');
             startCountdown();
         }
 
         function startCountdown() {
+            actionBtn.disabled = true;
             let count = 3;
-            const textElement = document.getElementById('blow-text');
-            const btnElement = document.getElementById('blow-btn');
+            actionTitle.innerText = "> Xác thực thành công. Chuẩn bị thổi nến...";
             
             const timer = setInterval(() => {
                 count--;
                 if (count > 0) {
-                    textElement.innerText = `Thổi nến cùng anh nha! (${count})`;
+                    actionBtn.innerText = `[ COUNTDOWN: ${count} ]`;
                 } else {
                     clearInterval(timer);
-                    textElement.innerText = "Sẵn sàng! Thổi đi Bo ơi!!!";
-                    btnElement.disabled = false; 
-                    btnElement.style.transform = "scale(1.1)";
-                    btnElement.style.boxShadow = "0 0 20px #ff7eb3";
+                    actionTitle.innerText = "> Yêu cầu: Thổi nến ngay lập tức!";
+                    actionBtn.disabled = false; 
+                    actionBtn.innerText = "[ THỔI NẾN ]";
+                    actionBtn.onclick = blowCandles;
                 }
             }, 1000);
         }
 
+        function play8BitBirthday() {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContext) return;
+            const ctx = new AudioContext();
+            
+            const melody = [
+                {f: 261.63, d: 0.5}, {f: 261.63, d: 0.5}, {f: 293.66, d: 1}, {f: 261.63, d: 1}, {f: 349.23, d: 1}, {f: 329.63, d: 2},
+                {f: 261.63, d: 0.5}, {f: 261.63, d: 0.5}, {f: 293.66, d: 1}, {f: 261.63, d: 1}, {f: 392.00, d: 1}, {f: 349.23, d: 2},
+                {f: 261.63, d: 0.5}, {f: 261.63, d: 0.5}, {f: 523.25, d: 1}, {f: 440.00, d: 1}, {f: 349.23, d: 1}, {f: 329.63, d: 1}, {f: 293.66, d: 1},
+                {f: 466.16, d: 0.5}, {f: 466.16, d: 0.5}, {f: 440.00, d: 1}, {f: 349.23, d: 1}, {f: 392.00, d: 1}, {f: 349.23, d: 2}
+            ];
+            
+            let time = ctx.currentTime;
+            const tempo = 0.35; 
+            
+            melody.forEach(note => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                
+                osc.type = 'square';
+                osc.frequency.value = note.f;
+                
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                
+                osc.start(time);
+                gain.gain.setValueAtTime(0.05, time);
+                gain.gain.exponentialRampToValueAtTime(0.00001, time + note.d * tempo - 0.05);
+                osc.stop(time + note.d * tempo);
+                
+                time += note.d * tempo;
+            });
+        }
+
         function blowCandles() {
             document.getElementById('flame').style.display = 'none';
-            document.getElementById('blow-text').style.display = 'none';
-            document.getElementById('blow-btn').style.display = 'none';
+            actionBtn.style.display = 'none';
+            actionTitle.style.display = 'none';
+
+            play8BitBirthday();
 
             const finalTxt = document.getElementById('screen5');
             finalTxt.classList.add('show');
 
-            if (typeof window.confetti !== 'function') {
-                alert("Thư viện pháo hoa chưa tải được, vui lòng kiểm tra kết nối mạng.");
-                return;
-            }
+            if (typeof window.confetti !== 'function') return;
 
             const fwCanvas = document.getElementById('fireworks-layer');
             fwCanvas.style.display = 'block';
@@ -302,7 +386,7 @@
                 spread: 80,
                 origin: { x: 0, y: 1 },
                 startVelocity: 80,
-                colors: ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff']
+                colors: ['#00FF41', '#008F11', '#003B00', '#ffffff']
             });
             
             myConfetti({
@@ -311,7 +395,7 @@
                 spread: 80,
                 origin: { x: 1, y: 1 },
                 startVelocity: 80,
-                colors: ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#ff00ff', '#00ffff']
+                colors: ['#00FF41', '#008F11', '#003B00', '#ffffff']
             });
         }
     </script>
